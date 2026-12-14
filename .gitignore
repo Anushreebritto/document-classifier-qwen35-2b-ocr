@@ -1,0 +1,31 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Dataset files (not needed to run the application)
+data/images/
+data/*.jsonl
+
+# Temporary files
+*.tmp
+*.log
+
+# Evaluation outputs
+evaluation/
+results/
+
+# Other training checkpoints
+outputs/lora-ocr-100/*_weights.safetensors
+!outputs/lora-ocr-100/0000900_weights.safetensors
+
+# Exclude final adapter; publish selected best checkpoint only
+outputs/lora-ocr-100/weights.safetensors
+
+# Exclude temporary smoke-test files
+outputs/smoke-test/
