@@ -129,18 +129,39 @@ def predict_document(image, extracted_text, model, processor, config):
         "Classify the document into exactly ONE of these 12 categories:\n"
         + ", ".join(LABELS) + "\n\n"
 
-        "IMPORTANT CLASSIFICATION RULES:\n"
-        "1. A scientific_report contains scientific experiments, "
-        "research activities, hypotheses, materials, methodology, "
-        "procedures, observations, results or conclusions.\n"
-        "2. A form is primarily designed to collect information "
-        "through blank fields, checkboxes or responses.\n"
-        "3. Do not classify a scientific experiment report as a form "
-        "merely because it contains blank fields or instructions.\n"
-        "4. Consider both the document image and OCR text.\n"
-        "5. Return only the category name.\n\n"
-        "OCR-extracted text:\n"
-        + extracted_text[:700]
+        
+"IMPORTANT CLASSIFICATION RULES:\n"
+"1. A resume is a professional profile describing a person's "
+"education, work experience, skills, qualifications, projects, "
+"achievements or career history. It is usually organized into "
+"sections such as Education, Experience, Skills and Projects.\n"
+
+"2. A letter is a written message addressed to a specific person, "
+"organization or recipient. It usually contains a greeting or "
+"salutation, paragraphs communicating information or a request, "
+"and a closing or signature. It may be formal or informal.\n"
+
+"3. Do not classify a document as a resume merely because it "
+"contains a person's name, address, contact details or signature. "
+"These details can also appear in letters.\n"
+
+"4. Classify based on the document's overall purpose and structure, "
+"not just individual keywords.\n"
+
+"5. A scientific_report contains scientific experiments, "
+"research activities, hypotheses, materials, methodology, "
+"procedures, observations, results or conclusions.\n"
+
+"6. A form is primarily designed to collect information "
+"through blank fields, checkboxes or responses.\n"
+
+"7. Do not classify a scientific experiment report as a form "
+"merely because it contains blank fields or instructions.\n"
+
+"8. Consider both the document image and OCR text.\n"
+
+"9. Return only the category name.\n\n"
+
     )
 
     formatted_prompt = apply_chat_template(
